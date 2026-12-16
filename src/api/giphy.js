@@ -6,7 +6,7 @@ export const getGifInfo = async (stickerList) => {
     const completeUrl = new URL(baseUrl);
 
     // create array for storing url for each sticker
-    const stickerObjects = [];
+    const stickerUrls = [];
 
     // append key to url
     completeUrl.searchParams.append("api_key", giphyAPIkey);
@@ -25,11 +25,19 @@ export const getGifInfo = async (stickerList) => {
                 }
                 // convert response object into json data
                 const jsonInfo = await response.json();
+
+                if (jsonInfo.data.length === 0) {
+                    throw new Error(`No sticker found for ${item}`);
+                }
+
+                // pull urls from object
+                const stickerUrl = jsonInfo.data[0].images.downsized_large.url
+
                 // add json data to array
-                stickerObjects.push(jsonInfo);
+                stickerUrls.push(stickerUrl);
             };
 
-            return stickerObjects
+            return stickerUrls
 
         } catch(error) {
             console.error(`Failed to fetch GIF data:`, error.message);
