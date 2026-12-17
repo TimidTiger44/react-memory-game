@@ -1,0 +1,73 @@
+.card {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    gap: 0.75rem;
+
+    width: 220px;
+    aspect-ratio: 5 / 7;
+
+    padding: 1rem;
+    border: 4px solid black;
+    border-radius: 12px;
+
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.pokemon-photo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 0;
+    /* allows the image container to shrink to fit within its allocated grid row rather than expanding the card. */
+    overflow: hidden;
+    /* ? */
+
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.pokemon-photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Giphy stickers will likely have different dimensions. It ensures that the entire Pokémon remains visible without stretching, distorting, or cropping the image. */
+}
+
+.pokemon-name, 
+.pokemon-type,
+.pokemon-ability {
+    margin: 0;
+}
+
+.pokemon-name {
+    font-size: 1.2rem;
+    text-transform: capitalize;
+}
+
+.pokemon-type {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.pokemon-ability {
+    font-size: 0.8rem;
+}
+
+.card.fire {
+    background-color: #f78f39;
+}
+
+.card.water {
+    background-color: #4cc2fd;
+}
+
+.card.grass {
+    background-color: #8ded2c;
+}
+
+.card.electric {
+    background-color: #fcda30;
+}

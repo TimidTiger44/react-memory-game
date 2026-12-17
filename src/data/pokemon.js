@@ -17,7 +17,10 @@ export const getPokemonInfo = async (pokemonName) => {
         } 
 
         return {
-            name: data.name
+            id: data.id,
+            name: data.name,
+            type: data.types[0].type.name,
+            ability: data.abilities[0].ability.name
         }
 
     } catch(error) {
