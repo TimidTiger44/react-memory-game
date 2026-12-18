@@ -1,13 +1,15 @@
+import '../styles/Card.css';
 
-export function Card(props) {
+export function Card({name, type, url, ability}) {
+
     return (
-        <div className={`card ${props.type} front`}>
-            <h3 className="pokemon-name">{props.name}</h3>
+        <button className={`card ${type} front`}>
+            <h3 className="pokemon-name">{name}</h3>
             <div className="pokemon-photo-container">
-                <img src={props.url} alt={`Sticker of ${props.name}`} />
+                <img src={url} alt={`Sticker of ${name}`} />
             </div>
-            <p className="pokemon-type">{`${props.type.charat(0).toUpperCase() + props.type.slice(1)} Type`}</p>
-            <p className="pokemon-ability">{`Main attack: ${props.ability.toUpperCase()}`}</p>
-        </div>
+            <p className="pokemon-type">{`${type.charAt(0).toUpperCase() + type.slice(1)} Type`}</p>
+            <p className="pokemon-ability">{`Main attack: ${ability.charAt(0).toUpperCase() + ability.slice(1)}`}</p>
+        </button>
     )
 }

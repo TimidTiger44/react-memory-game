@@ -4,10 +4,9 @@ import './index.css'
 import App from './App.jsx'
 
 import { getPokemonInfo } from "./data/pokemon.js";
+import { getGifInfo } from './api/giphy.js';
 
-const pokemonInfo = await getPokemonInfo("charizard");
 
-console.log(pokemonInfo);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

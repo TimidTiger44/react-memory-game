@@ -20,7 +20,9 @@ export const getPokemonInfo = async (pokemonName) => {
             id: data.id,
             name: data.name,
             type: data.types[0].type.name,
-            ability: data.abilities[0].ability.name
+            ability: data.abilities[0].ability.name,
+            image: data.sprites.other["official-artwork"].front_default
+            // had to use the ["official-artwork"] bracket notation because of the hypen
         }
 
     } catch(error) {
