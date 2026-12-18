@@ -1,9 +1,14 @@
 import '../styles/Card.css';
 
-export function Card({name, type, url, ability}) {
+export function Card({name, cardId, pokemonId, type, url, ability, onClick}) {
 
     return (
-        <button className={`card ${type} front`}>
+        <button 
+        className={`card ${type} front`}
+        id={cardId}
+        data-id={pokemonId}
+        onClick={onClick}
+        >
             <h3 className="pokemon-name">{name}</h3>
             <div className="pokemon-photo-container">
                 <img src={url} alt={`Sticker of ${name}`} />

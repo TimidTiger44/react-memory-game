@@ -44,9 +44,14 @@
 
 .pokemon-name {
     font-size: 1.2rem;
+    font-style: italic;
     font-weight: 900;
     text-transform: capitalize;
-}
+    text-shadow:
+        -1px -1px 0 black,
+        1px -1px 0 black,
+        -1px  1px 0 black,
+        1px  1px 0 black;}
 
 .pokemon-type {
     font-size: 0.9rem;
@@ -58,17 +63,67 @@
 }
 
 .card.fire {
-    background-color: #f78f39;
+    background-color: #ff4f28;
+    /* perfect */
 }
 
-.card.water {
+.card.water,
+.card.ice {
     background-color: #4cc2fd;
+    /* perfect */
 }
 
-.card.grass {
-    background-color: #8ded2c;
+.card.grass, .card.bug {
+    background-color: #79d61d;
+    /* good */
 }
 
 .card.electric {
-    background-color: #fcda30;
+    background-color: #dbbe30;
+    /* good */
+}
+
+.card.normal, .card.unknown {
+    background-color: #beb8b8;
+    /* good */
+}
+
+.card.fighting {
+    background-color: #caac4b;
+    /* good */
+
+}
+.card.flying,
+.card.dragon {
+    background-color: #7dafe4;
+    /* good */
+
+}
+.card.poison {
+    background-color: #362f29;
+    /* perfect */
+
+}
+.card.ground {
+    background-color: #815f2d;
+    /* perfect */
+}
+.card.rock,
+.card.steel {
+    background-color: #a0a0a0;
+    /* perfect */
+}
+
+.card.ghost, 
+.card.psychic,
+.card.shadow,
+.card.dark,
+.card.stellar {
+    background-color: #ab38e1;
+    /* perfect */
+}
+
+.card.fairy {
+    background-color: #fd7cda;
+    /* good */
 }

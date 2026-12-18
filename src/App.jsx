@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Card } from './components/Card.jsx';
 import { getPokemonInfo } from './data/pokemon.js';
+const pokemon = ['blastoise', 'charizard', 'venusaur', 'machamp'];
 
 import './App.css'
 
@@ -8,15 +9,32 @@ function App() {
   const [cardsFlipped, setCardsFlipped] = useState(0);
   const [lowScore, setLowScore] = useState(100);
 
-  const [pokemonInfo, setPokemonInfo] = useState(null);
+  const [pokemonInfo, setPokemonInfo] = useState([]);
+
+  function onClick() {
+    return
+  }
 
   useEffect(() => {
     async function loadPokemon() {
+      const cards = [];
       // React expects the effect callback to return either nothing or a cleanup function, not a Promise.
       // that's why you define and invoke a separate asynchronous function inside the effect
-      const info = await getPokemonInfo('blastoise')
+      for (const name of pokemon) {
+        const info = await getPokemonInfo(name);
 
-      setPokemonInfo(info);
+        cards.push({
+          ...info,
+        cardId: crypto.randomUUID()
+      });
+        // need two iterations so that duplicate cards are generated. 
+        // each card will have the same class but unique cardIds
+        cards.push({
+          ...info,
+        cardId: crypto.randomUUID()
+      });
+}
+      setPokemonInfo(cards);
 
     }
 
@@ -28,14 +46,19 @@ function App() {
   return (
     <div className='board'>
       <div className='card-display'>
-        {pokemonInfo && (
+        {pokemonInfo.map(pokemon =>( 
           <Card 
-            name={pokemonInfo.name}
-            url={pokemonInfo.image}
-            type={pokemonInfo.type}
-            ability={pokemonInfo.ability}
+            key={pokemon.cardId}
+            cardId={pokemon.cardId}
+            pokemonId={pokemon.id}
+            name={pokemon.name}
+            url={pokemon.image}
+            type={pokemon.type}
+            ability={pokemon.ability}
+            onClick={onClick}
           />
-        )}
+          ))
+        }
       </div>
     </div>
   )
