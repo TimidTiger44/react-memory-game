@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Card } from './components/Card.jsx';
 import { getPokemonInfo } from './data/pokemon.js';
-const pokemon = ['blastoise', 'charizard', 'venusaur', 'machamp'];
+import { shuffleCards } from './utilities/shuffle.js';
+const pokemon = ['gyarados', 'dragonite', 'lugia', 'alakazam'];
 
 import './App.css'
 
@@ -33,8 +34,9 @@ function App() {
           ...info,
         cardId: crypto.randomUUID()
       });
-}
-      setPokemonInfo(cards);
+      }
+
+      setPokemonInfo(shuffleCards(cards));
 
     }
 
