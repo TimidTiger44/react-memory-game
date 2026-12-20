@@ -7,13 +7,16 @@ const pokemon = ['gyarados', 'dragonite', 'lugia', 'alakazam'];
 import './App.css'
 
 function App() {
-  const [cardsFlipped, setCardsFlipped] = useState(0);
+  const [cardsFlipped, setCardsFlipped] = useState([]);
   const [lowScore, setLowScore] = useState(100);
 
   const [pokemonInfo, setPokemonInfo] = useState([]);
 
-  function onClick() {
-    return
+  function onClick(e) {
+    const cardId = e.currentTarget.id;
+
+    setCardsFlipped(prev => [...prev, cardId])
+    console.log(`${cardId} card was clicked`)
   }
 
   useEffect(() => {
@@ -51,11 +54,12 @@ function App() {
         {pokemonInfo.map(pokemon =>( 
           <Card 
             key={pokemon.cardId}
+            flipped={cardsFlipped.includes(pokemon.cardId)}
+            name={pokemon.name}
             cardId={pokemon.cardId}
             pokemonId={pokemon.id}
-            name={pokemon.name}
-            url={pokemon.image}
             type={pokemon.type}
+            url={pokemon.image}
             ability={pokemon.ability}
             onClick={onClick}
           />
