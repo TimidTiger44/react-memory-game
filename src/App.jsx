@@ -1,23 +1,42 @@
 import { useEffect, useState } from 'react'
 import { Card } from './components/Card.jsx';
+import { VictoryModal } from './components/VictoryModal.jsx';
 import { getPokemonInfo } from './data/pokemon.js';
 import { shuffleCards } from './utilities/shuffle.js';
-const pokemon = ['gyarados', 'dragonite', 'lugia', 'alakazam'];
+const pokemon = ['rayquaza', 'charizard', 'blastoise', 'lucario'];
+
 
 import './App.css'
 
 function App() {
   const [cardsFlipped, setCardsFlipped] = useState([]);
   const [lowScore, setLowScore] = useState(100);
-
+  const [flips, setFlips] = useState(0);
   const [pokemonInfo, setPokemonInfo] = useState([]);
+  const [matchedCards, setMatchedCards] = useState([]);
+
+  const gameOver = matchedCards.length === pokemon.length * 2;
 
   function onClick(e) {
+    
     const cardId = e.currentTarget.id;
 
-    setCardsFlipped(prev => [...prev, cardId])
-    console.log(`${cardId} card was clicked`)
+    if (cardsFlipped.includes(cardId) || matchedCards.includes(cardId)|| cardsFlipped.length === 2) {return};
+    
+    setCardsFlipped(prev => [...prev, cardId]);
+    setFlips(prev => prev + 1);
+
   }
+
+  function onRestart () {
+    setMatchedCards([]);
+    if (flips < lowScore) {
+      setLowScore(flips);
+    }
+    setFlips(0);
+
+  }
+
 
   useEffect(() => {
     async function loadPokemon() {
@@ -47,6 +66,33 @@ function App() {
     // at this point, you've only defined the function, not called it
   }, []);
 
+  useEffect(() => {
+    if (cardsFlipped.length !== 2) {
+      return
+    } 
+
+    const pokemonChosen = cardsFlipped.map(id => {
+      return pokemonInfo.find(pokemon => pokemon.cardId === id);
+    });
+
+    if (pokemonChosen[0].id === pokemonChosen[1].id) {
+      // add matched set to Matched Cards
+      setMatchedCards(prev => [...prev, ...cardsFlipped])     
+      // reset cards flipped
+      setCardsFlipped([]);
+
+    } else {
+      const timer = setTimeout(() => {
+        setCardsFlipped([]);
+      }, 1000);
+
+      return () => clearTimeout(timer);
+    }
+
+
+
+  }, [cardsFlipped, pokemonInfo]);
+
 
   return (
     <div className='board'>
@@ -54,7 +100,9 @@ function App() {
         {pokemonInfo.map(pokemon =>( 
           <Card 
             key={pokemon.cardId}
-            flipped={cardsFlipped.includes(pokemon.cardId)}
+            flipped={cardsFlipped.includes(pokemon.cardId) ||
+              matchedCards.includes(pokemon.cardId)
+            }
             name={pokemon.name}
             cardId={pokemon.cardId}
             pokemonId={pokemon.id}
@@ -66,6 +114,13 @@ function App() {
           ))
         }
       </div>
+        {gameOver && (
+            <VictoryModal
+            flips={flips}
+            lowScore ={lowScore}
+            onRestart={onRestart}
+            />
+        )}
     </div>
   )
 
