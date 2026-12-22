@@ -30,10 +30,9 @@ function App() {
 
   function onRestart () {
     setMatchedCards([]);
-    if (flips < lowScore) {
-      setLowScore(flips);
-    }
+    setLowScore(prev => Math.min(prev, flips));
     setFlips(0);
+    setPokemonInfo(prev => shuffleCards(prev));
 
   }
 
@@ -117,7 +116,7 @@ function App() {
         {gameOver && (
             <VictoryModal
             flips={flips}
-            lowScore ={lowScore}
+            lowScore ={Math.min(lowScore, flips)}
             onRestart={onRestart}
             />
         )}
