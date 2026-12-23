@@ -1,3 +1,69 @@
+.victory-modal {
+    width: 50%;
+    max-width: 700px;
+    /* prevents modal from being excessively wide */
+    box-sizing: border-box;
+    margin: auto;
+    /* keeps centered */
+    padding: 2.5rem;
+
+    background: linear-gradient(145deg, #1d3564, #101d3d);
+    color: #ffffff;
+
+    border: 3px solid #e5bc52;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    /* creates depth and visually separates the modal from the board */
+
+    text-align: center;
+}
+
 .victory-modal::backdrop {
     background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+}
+
+.victory-modal h2 {
+    font-size: 2.5rem;
+    color: #f4ce65;
+    margin: 0 0 1.5rem;
+}
+
+.victory-modal p {
+    font-size: 1.2rem;
+    margin: 0.75rem 0;
+}
+
+.victory-modal button {
+    margin-top: 1.5rem;
+    padding: 0.8rem 2.5rem;
+
+    background-color: #edc65c;
+    color: #12234b;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: background-color 0.2s, transform 0.2s;
+    /* smoothly animates the button's hover effects */
+}
+
+.victory-modal button:hover {
+    background-color: #ffdf80;
+    transform: translateY(-2px);
+}
+
+.victory-modal button:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .victory-modal {
+        width: 90vw;
+        padding: 1.5rem;
+    }
 }

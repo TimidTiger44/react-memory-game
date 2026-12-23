@@ -3,6 +3,7 @@
 // new game button
 
 import { useEffect, useRef } from "react";
+import '../styles/VictoryModal.css'
 
 export function VictoryModal({flips, lowScore, onRestart}) {
     const winModal = useRef(null);
