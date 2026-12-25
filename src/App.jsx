@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Card } from './components/Card.jsx';
 import { VictoryModal } from './components/VictoryModal.jsx';
+import {GameSetup} from './components/GameSetup.jsx';
 import { getPokemonInfo } from './data/pokemon.js';
 import { shuffleCards } from './utilities/shuffle.js';
-const pokemon = ['rayquaza', 'charizard', 'blastoise', 'lucario'];
-
 
 import './App.css'
 
@@ -14,6 +13,8 @@ function App() {
   const [flips, setFlips] = useState(0);
   const [pokemonInfo, setPokemonInfo] = useState([]);
   const [matchedCards, setMatchedCards] = useState([]);
+  const [gameStarted, setGameStarted] = useState(false);
+  const [gameSettings, setGameSettings] = useState(null);
 
   const gameOver = matchedCards.length === pokemon.length * 2;
 
@@ -34,6 +35,12 @@ function App() {
     setFlips(0);
     setPokemonInfo(prev => shuffleCards(prev));
 
+  }
+
+  function handleStartGame(settings) {
+    console.log(settings);
+    setGameSettings(settings);
+    setGameStarted(true);
   }
 
 
@@ -93,36 +100,39 @@ function App() {
   }, [cardsFlipped, pokemonInfo]);
 
 
-  return (
-    <div className='board'>
-      <div className='card-display'>
-        {pokemonInfo.map(pokemon =>( 
-          <Card 
-            key={pokemon.cardId}
-            flipped={cardsFlipped.includes(pokemon.cardId) ||
-              matchedCards.includes(pokemon.cardId)
-            }
-            name={pokemon.name}
-            cardId={pokemon.cardId}
-            pokemonId={pokemon.id}
-            type={pokemon.type}
-            url={pokemon.image}
-            ability={pokemon.ability}
-            onClick={onClick}
-          />
-          ))
-        }
-      </div>
-        {gameOver && (
-            <VictoryModal
-            flips={flips}
-            lowScore ={Math.min(lowScore, flips)}
-            onRestart={onRestart}
-            />
-        )}
-    </div>
-  )
+return (
+    gameStarted ? (
+        <div className="board">
+            <div className="card-display">
+                {pokemonInfo.map(pokemon => (
+                    <Card
+                        key={pokemon.cardId}
+                        flipped={
+                            cardsFlipped.includes(pokemon.cardId) ||
+                            matchedCards.includes(pokemon.cardId)
+                        }
+                        name={pokemon.name}
+                        cardId={pokemon.cardId}
+                        pokemonId={pokemon.id}
+                        type={pokemon.type}
+                        url={pokemon.image}
+                        ability={pokemon.ability}
+                        onClick={onClick}
+                    />
+                ))}
+            </div>
 
-}
-
+            {gameOver && (
+                <VictoryModal
+                    flips={flips}
+                    lowScore={Math.min(lowScore, flips)}
+                    onRestart={onRestart}
+                />
+            )}
+        </div>
+    ) : (
+        <GameSetup onStartGame={handleStartGame}/>
+    )
+);
+};
 export default App
