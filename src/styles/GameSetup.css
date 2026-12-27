@@ -1,0 +1,188 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+.game-settings-container {
+    width: min(90%, 750px);
+    margin: 3rem auto;
+
+    background: linear-gradient(145deg, #1d3564, #101d3d);
+    color: #ffffff;
+
+    border: 2px solid #e5bc52;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+
+    overflow: hidden;
+}
+
+.game-settings-header {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 1rem;
+
+    padding: 1.5rem;
+    background-color: #142343;
+    border-bottom: 2px solid #e5bc52;
+}
+
+.game-settings-header-title {
+    color: #f4ce65;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    text-align: center;
+    margin: 0;
+}
+
+.game-settings-image {
+    width: 100%;
+    max-width: 110px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+
+    background: radial-gradient(circle, #405c88, #182b50);
+    border: 2px solid #e5bc52;
+    border-radius: 50%;
+    padding: 0.5rem;
+    box-sizing: border-box;
+}
+
+.game-settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    padding: 2rem;
+    text-align: left;
+}
+
+.game-settings-form label {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.game-settings-form select,
+.game-settings-form input[type="text"] {
+    width: 100%;
+    padding: 0.75rem;
+
+    background-color: #101e3a;
+    color: #ffffff;
+
+    border: 1px solid #52709c;
+    border-radius: 6px;
+
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.game-settings-form select:focus,
+.game-settings-form input[type="text"]:focus {
+    outline: 2px solid #e5bc52;
+    outline-offset: 2px;
+}
+
+.settings-random-options {
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr;
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 1rem;
+
+    padding: 1rem 0;
+}
+
+.settings-random-options p {
+    grid-column: 1 / -1;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+}
+
+.settings-random-options input[type="radio"] {
+    accent-color: #e5bc52;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.settings-random-options label {
+    cursor: pointer;
+}
+
+.pokemon-choices-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+
+    padding: 1.25rem;
+    background-color: rgba(0, 0, 0, 0.2);
+
+    border: 1px solid #40577c;
+    border-radius: 10px;
+}
+
+.pokemon-choices-container > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.pokemon-choices-container label {
+    color: #c8d6ed;
+    font-size: 0.9rem;
+}
+
+.game-settings-form button[type="submit"] {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 0.75rem;
+
+    background-color: #edc65c;
+    color: #12234b;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.game-settings-form button[type="submit"]:hover {
+    background-color: #ffdf80;
+    transform: translateY(-2px);
+}
+
+.game-settings-form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .game-settings-container {
+        margin: 1.5rem auto;
+    }
+
+    .game-settings-header {
+        padding: 1rem;
+        gap: 0.5rem;
+    }
+
+    .game-settings-form {
+        padding: 1.25rem;
+    }
+
+    .game-settings-image {
+        padding: 0.25rem;
+    }
+
+    .pokemon-choices-container {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-random-options {
+        grid-template-columns: auto 1fr;
+    }
+}

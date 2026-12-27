@@ -4,6 +4,7 @@ import { VictoryModal } from './components/VictoryModal.jsx';
 import {GameSetup} from './components/GameSetup.jsx';
 import { getPokemonInfo } from './data/pokemon.js';
 import { shuffleCards } from './utilities/shuffle.js';
+import { randomPokemonNameSelector } from './utilities/randomPokemonSelection.js';
 
 import './App.css'
 
@@ -11,9 +12,15 @@ function App() {
   const [cardsFlipped, setCardsFlipped] = useState([]);
   const [lowScore, setLowScore] = useState(100);
   const [flips, setFlips] = useState(0);
+  // number of flipped cards. total flips is the user's score once the game is won
+  const [pokemon, setPokemon] = useState([]);
+  // array of pokemon names to be used by the getPokemonInfo function to get API info for each pokemon
   const [pokemonInfo, setPokemonInfo] = useState([]);
+  // contains information actually needed by the game
   const [matchedCards, setMatchedCards] = useState([]);
+  // array of cardId's that have been matched by the user
   const [gameStarted, setGameStarted] = useState(false);
+  // boolean that signifies when a game has been started - user has entered game settings
   const [gameSettings, setGameSettings] = useState(null);
 
   const gameOver = matchedCards.length === pokemon.length * 2;
@@ -37,9 +44,18 @@ function App() {
 
   }
 
-  function handleStartGame(settings) {
-    console.log(settings);
-    setGameSettings(settings);
+  async function handleStartGame(settings) {
+    if (settings.randomMode) {
+        setPokemon( await randomPokemonNameSelector(settings.pairCount))
+      // creates random pokemon name array that can be used to populate cards
+
+      } else {
+        setPokemon(settings.selectedPokemon);
+      // creates user-supplied pokemon name array to be used to populate cards
+
+    }
+
+
     setGameStarted(true);
   }
 
@@ -49,7 +65,10 @@ function App() {
       const cards = [];
       // React expects the effect callback to return either nothing or a cleanup function, not a Promise.
       // that's why you define and invoke a separate asynchronous function inside the effect
+
       for (const name of pokemon) {
+        console.log("fetching:", name);
+
         const info = await getPokemonInfo(name);
 
         cards.push({
@@ -70,7 +89,8 @@ function App() {
 
     loadPokemon();
     // at this point, you've only defined the function, not called it
-  }, []);
+  }, [pokemon]);
+  // added pokemon as a dependency, but not sure if i needed to or not
 
   useEffect(() => {
     if (cardsFlipped.length !== 2) {

@@ -1,24 +1,74 @@
 import '../styles/GameSetup.css';
 import { useEffect, useState } from 'react';
 import { getPokemonInfo } from '../data/pokemon';
+import { getAllPokemonNames } from '../data/allPokemon';
 
-export function GameSetup ({onStartGame, charizardUrl, blastoiseUrl}) {
+export function GameSetup ({ onStartGame }) {
 
     const [gameSettings, setGameSettings] = useState({
         pairCount: 4, 
         randomMode: true,
         selectedPokemon: []
+        // selectedPokemon: Array[4].fill("")
     });
 
     const [imageInfo, setImageInfo] = useState({
-        charizardUrl: "",
-        blastoiseUrl: ""
+        charizardUrl: null,
+        blastoiseUrl: null
+        // react will omit the src attributes for the images
+        // tags when src value is null
     });
+
+    const [pokemonNames, setPokemonNames] = useState(null);
 
     function handleSubmit(e) {
         e.preventDefault();
 
+        console.log('form submitted')
+        console.log(gameSettings);
+
+        if(!gameSettings.randomMode) {           
+            const wrongNames = [];
+
+            for (const name of gameSettings.selectedPokemon) {
+                if (!pokemonNames.includes(name)) {
+                    wrongNames.push(name);
+                }
+            }
+
+            if (wrongNames.length > 0) {
+                alert(`Uh oh! The following names do not match any existing pokemon: (${wrongNames}). Check your spelling.`)
+                return
+            }
+        }
+
         onStartGame(gameSettings);
+    }
+
+    function handlePokemonChange(index, value) {
+        setGameSettings(prev => {
+            const updatedPokemon = [...prev.selectedPokemon];
+
+            updatedPokemon[index] = value;
+
+            return {
+                ...prev,
+                selectedPokemon: updatedPokemon
+            };
+        })
+    }
+
+    function handlePairCountChange(e) {
+        const newCount = Number(e.target.value);
+
+        setGameSettings(prev => ({
+            ...prev, 
+            pairCount: newCount,
+            selectedPokemon: Array.from(
+                {length: newCount},
+                (_, index) => prev.selectedPokemon[index] ?? ""
+            )
+        }));
     }
 
     useEffect(() => {
@@ -35,6 +85,15 @@ export function GameSetup ({onStartGame, charizardUrl, blastoiseUrl}) {
         loadPokemonUrls();
     }, []);
 
+    useEffect(() => {
+        async function loadAllPokemonNames() {
+            const names = await getAllPokemonNames();
+
+            setPokemonNames(names);
+        }
+        loadAllPokemonNames();
+    }, []);
+
     return (
         <div className='game-settings-container'>
             <div className='game-settings-header'>
@@ -48,10 +107,7 @@ export function GameSetup ({onStartGame, charizardUrl, blastoiseUrl}) {
                 name="pairs" 
                 id="pairs-select"
                 value={gameSettings.pairCount}
-                onChange={e => setGameSettings(prev => ({
-                    ...prev,
-                    pairCount: Number(e.target.value)
-                }))}
+                onChange={handlePairCountChange}
                 >
                     <option value="4">4 sets of Pokemon</option>
                     <option value="6">6 sets of Pokemon</option>
@@ -95,6 +151,8 @@ export function GameSetup ({onStartGame, charizardUrl, blastoiseUrl}) {
                             <input 
                                 type="text"
                                 id={`pokemon-${index}`}
+                                value={gameSettings.selectedPokemon[index] ?? ""}
+                                onChange={e => handlePokemonChange(index, e.target.value)}
                                 required
                             />
                         </div>
