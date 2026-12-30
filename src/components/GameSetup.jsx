@@ -31,7 +31,7 @@ export function GameSetup ({ onStartGame }) {
             const wrongNames = [];
 
             for (const name of gameSettings.selectedPokemon) {
-                if (!pokemonNames.includes(name)) {
+                if (!pokemonNames.includes(name.trim().toLowerCase())) {
                     wrongNames.push(name);
                 }
             }
